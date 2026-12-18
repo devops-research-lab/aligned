@@ -1,25 +1,21 @@
 name: publish package
-
 on:
-  push:
-    branches:
-      - main
-
+  push: null
 jobs:
-  # build-and-publish-test:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: snok/.github/workflows/publish@main
-  #       with:
-  #         overwrite-repository: true
-  #         repository-url: https://test.pypi.org/legacy/
-  #         token: ${{ secrets.TEST_PYPI_TOKEN }}
-  #         python-version: '3.10.0'
+  build-and-publish-test:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: snok/.github/workflows/publish@main
+      with:
+        overwrite-repository: true
+        repository-url: https://test.pypi.org/legacy/
+        token: ${{ secrets.TEST_PYPI_TOKEN }}
+        python-version: 3.10.0
   build-and-publish:
     needs: build-and-publish-test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: snok/.github/workflows/publish@main
-        with:
-          token: ${{ secrets.PYPI_TOKEN }}
-          python-version: '3.10.0'
+    - uses: snok/.github/workflows/publish@main
+      with:
+        token: ${{ secrets.PYPI_TOKEN }}
+        python-version: 3.10.0
